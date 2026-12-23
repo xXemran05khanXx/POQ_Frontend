@@ -16,18 +16,29 @@ export default function OpenOrders() {
   const [now, setNow] = useState(Date.now)
 
   useEffect(() => {
-    const controller = new AbortController()
-    fetchOrderDocs(controller.signal)
-      .then((docs) => {
-        const records = loadRecords()
-        // Validated orders live on Track Orders.
-        setRows(docs.filter((doc) => stageOf(toPurchaseOrder(doc), records[doc._id]).step !== 'done'))
-      })
-      .catch((err) => {
-        if (!controller.signal.aborted) setError(err.message)
-      })
+    let controller
+    function load() {
+      controller?.abort() // a slower, older response must not overwrite a newer one
+      controller = new AbortController()
+      const { signal } = controller
+      fetchOrderDocs(signal)
+        .then((docs) => {
+          const records = loadRecords()
+          // Validated orders live on Track Orders.
+          setRows(docs.filter((doc) => stageOf(toPurchaseOrder(doc), records[doc._id]).step !== 'done'))
+          setError(null)
+        })
+        .catch((err) => {
+          if (!signal.aborted) setError(err.message)
+        })
+    }
+    load()
+    const events = new EventSource('/api/v1/events/orders')
+    events.onmessage = load
+    events.onopen = load // catches anything missed while disconnected
     const timer = setInterval(() => setNow(Date.now()), 60_000)
     return () => {
+      events.close()
       controller.abort()
       clearInterval(timer)
     }
