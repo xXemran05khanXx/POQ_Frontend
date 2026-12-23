@@ -27,6 +27,7 @@ With the backend running, its interactive API docs are at `<API_URL>/docs`.
 | ----------------- | ----------------------------- |
 | `npm run dev`     | Start the development server  |
 | `npm test`        | Run the tests                 |
+| `npm run typecheck` | Check the TypeScript files  |
 | `npm run build`   | Build for production (`dist`) |
 | `npm run preview` | Serve the production build    |
 
@@ -37,8 +38,9 @@ With the backend running, its interactive API docs are at `<API_URL>/docs`.
 vite.config.js  dev server and API forwarding
 src/
   api/          backend calls and data mapping
-  components/   Nav, FilterBar, OrderCard
-  pages/        one component per nav link
+  components/   Nav, OrderCard, OrderList, FixForm
+  orders/       Open Orders table (TypeScript)
+  pages/        one component per sidebar link
   styles/       CSS
   routes.js     page list (add new pages here)
 ```
@@ -55,6 +57,9 @@ Mapping from API fields to the screen is in `src/api/openOrders.js`.
 
 ## Status
 
-- **Open Orders:** one card per order from `GET /api/v1/open-orders/` (all pages are fetched), with a details popup. MTO cards also show the customer name and address.
-- **Dashboard, Validate, Track Orders:** placeholders.
-- **Search box and Validate button:** not functional yet.
+- **Open Orders:** table with one row per order that expands to its line items. Type, status, date and text filters, sorting (kept in the URL), a column chooser (remembered per browser) and CSV export. Row actions other than Open are disabled until the backend supports them.
+- **Validate:** board with Price Validation, Due Date Validation and Flagged columns. Orders with missing or inconsistent data are flagged automatically. Resolving a flag saves the correction with `PATCH /api/v1/open-orders/{id}`.
+- **Track Orders:** orders that passed both checks. They no longer appear under Open Orders.
+- **Approvals are stored in the browser** (`localStorage`), not the database, because orders have no status field yet. Other users and browsers do not see them.
+- **Dashboard:** placeholder.
+- **SLA:** the Age chip assumes 24 hours (`SLA_HOURS` in `src/orders/orderColumns.ts`).

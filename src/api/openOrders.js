@@ -1,9 +1,9 @@
 // Field names follow the open_orders documents written by the POQ backend.
 
-// ticket_id is <MTO|MTS>-<received YYYYMMDDHHMMSS>-<sequence>.
+// ticket_id is <MTO|MTS>-<received YYMMDD>-<sequence>. Older tickets have YYYYMMDDHHMMSS.
 function receivedDate(doc) {
-  const match = /-(\d{4})(\d{2})(\d{2})\d{6}-/.exec(doc.ticket_id ?? '')
-  return match ? `${match[1]}-${match[2]}-${match[3]}` : (doc.received_time ?? null)
+  const match = /-(?:20)?(\d{2})(\d{2})(\d{2})(?:\d{6})?-/.exec(doc.ticket_id ?? '')
+  return match ? `20${match[1]}-${match[2]}-${match[3]}` : (doc.received_time ?? null)
 }
 
 export function toPurchaseOrder(doc) {
@@ -19,15 +19,17 @@ export function toPurchaseOrder(doc) {
       sku: item.sku,
       quinceSku: item.quince_sku,
       quantity: item.quantity,
+      unitCost: item.unit_cost,
       totalCost: item.total_cost,
       exitFactoryDate: item.exit_factory_date,
+      raw: item,
     })),
   }
 }
 
 const PAGE_SIZE = 100 // the backend's maximum
 
-export async function fetchOpenOrders(signal) {
+export async function fetchOrderDocs(signal) {
   const orders = []
   for (let skip = 0; ; skip += PAGE_SIZE) {
     const response = await fetch(`/api/v1/open-orders/?skip=${skip}&limit=${PAGE_SIZE}`, { signal })
@@ -35,6 +37,20 @@ export async function fetchOpenOrders(signal) {
     const page = await response.json()
     if (!Array.isArray(page)) throw new Error('Expected a list of orders')
     orders.push(...page)
-    if (page.length < PAGE_SIZE) return orders.map(toPurchaseOrder)
+    if (page.length < PAGE_SIZE) return orders
   }
+}
+
+export async function fetchOpenOrders(signal) {
+  return (await fetchOrderDocs(signal)).map(toPurchaseOrder)
+}
+
+export async function updateOrderItems(id, items) {
+  const response = await fetch(`/api/v1/open-orders/${encodeURIComponent(id)}`, {
+    method: 'PATCH',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ items }),
+  })
+  if (!response.ok) throw new Error(`Server returned ${response.status}`)
+  return toPurchaseOrder(await response.json())
 }

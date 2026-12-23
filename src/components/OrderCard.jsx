@@ -14,7 +14,7 @@ const formatNumber = (value) => (value == null ? '—' : value.toLocaleString('e
 const sum = (items, key) =>
   items.some((item) => item[key] == null) ? null : items.reduce((total, item) => total + Number(item[key]), 0)
 
-export default function OrderCard({ order: { poId, type, receivedDate, customer, items } }) {
+export default function OrderCard({ order: { poId, type, receivedDate, customer, items }, children }) {
   const dialog = useRef(null)
 
   const header = (
@@ -59,7 +59,7 @@ export default function OrderCard({ order: { poId, type, receivedDate, customer,
       {totals}
       <div className="order-actions">
         <button type="button" aria-label={`Details for ${poId}`} onClick={() => dialog.current.showModal()}>Details</button>
-        <button type="button" className="primary" aria-label={`Validate ${poId}`}>Validate</button>
+        {children}
       </div>
 
       <dialog ref={dialog} className="order-dialog" aria-label={`Order details for ${poId}`}>

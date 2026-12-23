@@ -27,3 +27,10 @@ test('fetches every page', async (t) => {
   assert.equal((await fetchOpenOrders()).length, 103)
   assert.match(urls[1], /skip=100&limit=100/)
 })
+
+test('reads the received date from short and older ticket IDs', () => {
+  for (const ticket_id of ['MTO-261222-0002', 'MTO-20261222164258-000002', 'MTO-201222-0002']) {
+    const expected = ticket_id === 'MTO-201222-0002' ? '2020-12-22' : '2026-12-22'
+    assert.equal(toPurchaseOrder({ ticket_id }).receivedDate, expected)
+  }
+})

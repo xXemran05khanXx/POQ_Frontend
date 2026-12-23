@@ -1,0 +1,336 @@
+.orders {
+  padding: 0 1.5rem 2rem;
+  text-align: left;
+  font-size: 0.875rem;
+  color: #111827;
+}
+
+.orders button,
+.orders input,
+.orders select {
+  font: inherit;
+  color: inherit;
+}
+
+.orders button {
+  cursor: pointer;
+}
+
+.orders button:disabled {
+  cursor: default;
+  opacity: 0.4;
+}
+
+.tabs {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.tabs button {
+  padding: 0.5rem 0.9rem;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: none;
+}
+
+.tabs button[aria-pressed="true"] {
+  border-bottom-color: #ea580c;
+  color: #ea580c;
+  font-weight: 600;
+}
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+
+.spacer {
+  flex: 1;
+}
+
+.toolbar input,
+.toolbar select,
+.toolbar > button {
+  height: 2.25rem;
+  box-sizing: border-box;
+  padding: 0 0.75rem;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  background: #fff;
+}
+
+.table-scroll {
+  overflow: auto;
+  max-height: calc(100vh - 15rem);
+  min-height: 16rem;
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+}
+
+.orders-table {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+.orders-table > * > tr > * {
+  padding: 0.7rem 0.75rem;
+  border-bottom: 1px solid #f0f1f3;
+  background: #fff;
+  text-align: left;
+  vertical-align: middle;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.orders-table > thead th {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background: #f7f7f5;
+  font-size: 0.72rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #6b7280;
+}
+
+.orders-table th button {
+  padding: 0;
+  border: 0;
+  background: none;
+  text-transform: inherit;
+  letter-spacing: inherit;
+  font-weight: inherit;
+  white-space: nowrap;
+}
+
+.orders-table .num,
+.order-detail .num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.orders-table .pin-left,
+.orders-table .pin-right {
+  position: sticky;
+  z-index: 1;
+}
+
+.orders-table .pin-left {
+  left: 0;
+  border-right: 1px solid #f0f1f3;
+}
+
+.orders-table .pin-right {
+  right: 0;
+  border-left: 1px solid #f0f1f3;
+}
+
+.orders-table thead .pin-left,
+.orders-table thead .pin-right {
+  z-index: 3;
+}
+
+.orders-table small {
+  color: #6b7280;
+}
+
+.icon {
+  padding: 0 0.35rem;
+  border: 0;
+  background: none;
+}
+
+.mono {
+  font-family: ui-monospace, Consolas, monospace;
+  color: #c2410c;
+}
+
+.dot {
+  display: inline-block;
+  width: 0.5rem;
+  height: 0.5rem;
+  margin-right: 0.35rem;
+  border-radius: 50%;
+  background: #f59e0b;
+}
+
+.badge,
+.tag {
+  padding: 0.15rem 0.55rem;
+  border-radius: 999px;
+  background: #f3f4f6;
+  font-size: 0.75rem;
+  color: #374151;
+}
+
+.tag {
+  margin-left: 0.5rem;
+}
+
+.badge-mto {
+  background: #ffedd5;
+  color: #9a3412;
+}
+
+.age-amber {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.age-red {
+  background: #fee2e2;
+  color: #b91c1c;
+}
+
+.menu {
+  position: fixed;
+  margin: 0;
+  padding: 0.4rem;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  box-shadow: 0 8px 24px rgba(17, 24, 39, 0.15);
+  font-size: 0.875rem;
+}
+
+.menu:popover-open {
+  display: flex;
+  flex-direction: column;
+}
+
+.menu button,
+.menu label {
+  padding: 0.4rem 0.75rem;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  text-align: left;
+}
+
+.menu button:not(:disabled):hover,
+.menu label:hover {
+  background: #f3f4f6;
+}
+
+/* The detail stays put while the wide table scrolls sideways. */
+.orders-table > tbody > .detail-row > td {
+  padding: 0;
+  overflow: visible;
+  white-space: normal;
+  background: #fafaf9;
+}
+
+.order-detail {
+  position: sticky;
+  left: 0;
+  max-width: min(100%, calc(100vw - 4rem));
+  box-sizing: border-box;
+  padding: 0.75rem 1rem 1rem;
+  overflow-x: auto;
+}
+
+.order-detail p {
+  margin: 0 0 0.5rem;
+}
+
+.order-detail table {
+  width: 100%;
+  border-collapse: collapse;
+  white-space: nowrap;
+}
+
+.order-detail th,
+.order-detail td {
+  padding: 0.4rem 0.6rem;
+}
+
+.order-detail th {
+  font-size: 0.72rem;
+  color: #6b7280;
+  text-align: left;
+}
+
+.order-detail th.num {
+  text-align: right;
+}
+
+.order-detail .footprint td {
+  border-bottom: 1px solid #e5e7eb;
+  font-size: 0.75rem;
+  color: #6b7280;
+}
+
+.footprint span {
+  margin-right: 1rem;
+}
+
+/* Page look: warm background, borderless white controls, table in a padded white card. */
+body:has(.orders-title) {
+  background: #efefe9;
+}
+
+.orders-title {
+  margin: 0 0 1rem;
+  padding: 0 1.5rem;
+  text-align: left;
+  font-size: 1.6rem;
+  color: #111827;
+}
+
+.orders .tabs {
+  gap: 0.25rem;
+  border-bottom-color: #dcdcd4;
+  color: #6b7280;
+}
+
+.orders .tabs button {
+  color: inherit;
+}
+
+.orders .tabs button[aria-pressed="true"] {
+  color: #ea580c;
+}
+
+.orders .toolbar input,
+.orders .toolbar select,
+.orders .toolbar > button {
+  border-color: transparent;
+  box-shadow: 0 1px 2px rgba(17, 24, 39, 0.06);
+}
+
+.orders .table-scroll {
+  padding: 0 0.5rem 0.5rem;
+  border: 0;
+  border-radius: 12px;
+  box-shadow: 0 1px 3px rgba(17, 24, 39, 0.06);
+}
+
+/* Spacing lives on the header cells so the sticky header covers the card's top gap. */
+.orders .orders-table > thead th {
+  border-top: 0.5rem solid #fff;
+  border-bottom: 0;
+  background: #f4f4f0;
+  background-clip: padding-box;
+}
+
+.orders .orders-table > thead th:first-child {
+  border-radius: 8px 0 0 8px / 16px 0 0 8px;
+}
+
+.orders .orders-table > thead th:last-child {
+  border-radius: 0 8px 8px 0 / 0 16px 8px 0;
+}
+
+.orders .orders-table .pin-left,
+.orders .orders-table .pin-right {
+  border-left: 0;
+  border-right: 0;
+}

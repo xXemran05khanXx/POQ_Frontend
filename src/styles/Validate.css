@@ -1,0 +1,116 @@
+.board {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(18rem, 100%), 1fr));
+  align-items: start;
+  gap: 1rem;
+  padding: 0 1.5rem 2rem;
+  text-align: left;
+}
+
+.board-column {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding: 0.75rem;
+  background: #e6e6df;
+  border-top: 3px solid var(--accent);
+  border-radius: 12px;
+}
+
+.board-price { --accent: #2563eb; }
+.board-due { --accent: #ea580c; }
+.board-flag { --accent: #dc2626; }
+
+.board-column > h2 {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 0;
+  font-size: 0.9rem;
+  color: #111827;
+}
+
+.board-column > h2 span {
+  min-width: 1.6rem;
+  padding: 0.1rem 0.45rem;
+  box-sizing: border-box;
+  border-radius: 999px;
+  background: #fff;
+  font-size: 0.75rem;
+  text-align: center;
+  color: var(--accent);
+}
+
+.board-empty {
+  margin: 0;
+  padding: 1.25rem;
+  border: 1px dashed #c4c4ba;
+  border-radius: 10px;
+  font-size: 0.85rem;
+  text-align: center;
+  color: #6b7280;
+}
+
+/* One white card per order; the flag reason sits inside it. */
+.board-item {
+  overflow: hidden;
+  background: #fff;
+  border-radius: 10px;
+  box-shadow: 0 1px 3px rgba(17, 24, 39, 0.1);
+}
+
+.board .order-card {
+  padding: 0.9rem;
+  background: none;
+  border: 0;
+  border-radius: 0;
+}
+
+.board .order-card .order-header h2 {
+  font-size: 0.9rem;
+  overflow-wrap: anywhere;
+}
+
+.board .order-card .order-totals {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.25rem 1rem;
+}
+
+.board .order-card .order-totals div {
+  display: block;
+}
+
+.board .order-card .order-totals dt {
+  font-size: 0.72rem;
+}
+
+.board .order-card > .order-actions {
+  padding-top: 0.25rem;
+}
+
+.board .order-card .order-actions button {
+  padding: 0.4rem;
+  font-size: 0.85rem;
+}
+
+.board-issue {
+  margin: 0;
+  padding: 0.5rem 0.9rem;
+  background: #fef2f2;
+  font-size: 0.8rem;
+  color: #b91c1c;
+}
+
+.board-issue strong {
+  display: block;
+}
+
+.fix-item {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin: 0 0 0.75rem;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+}
