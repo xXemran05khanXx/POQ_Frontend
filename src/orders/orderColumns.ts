@@ -29,6 +29,7 @@ export interface Order {
   customer_phone?: string | null
   customer_address?: string | null
   email_srn?: number | null
+  message_id?: string | null
   attachment_id?: string | null
   filename?: string | null
   item_count?: number | null
@@ -106,8 +107,8 @@ export const statusLabel = (status: string) => status.replace('_', ' ')
 export function formatAge(time: number | null, now: number): string {
   if (time == null) return DASH
   const hours = Math.max(0, Math.floor((now - time) / HOUR))
-  if (hours < 1) return '<1h'
-  return hours < 24 ? `${hours}h` : `${Math.floor(hours / 24)}d ${hours % 24}h`
+  if (hours < 1) return 'less than 1 hour ago'
+  return `${hours} ${hours === 1 ? 'hour' : 'hours'} ago`
 }
 
 export function ageTone(time: number | null, now: number): 'neutral' | 'amber' | 'red' {
@@ -133,7 +134,6 @@ export interface Column {
   width: number
   defaultVisible: boolean
   sortable: boolean
-  firstDirection?: 'asc' | 'desc'
   /** Plain text for the cell and the CSV export. */
   formatter: (order: Order, now: number) => string
   nullRenderer: string
@@ -155,10 +155,10 @@ export const ORDER_COLUMNS: Column[] = [
   column({ id: 'units', label: 'Units', source: 'items.quantity', type: 'int', align: 'right', width: 68,
     accessor: units, formatter: (o) => formatInt(units(o)) }),
   column({ id: 'order_value', label: 'Order value', source: 'items.total_cost', type: 'money', align: 'right', width: 130,
-    sortable: true, firstDirection: 'desc', accessor: orderValueCents, formatter: (o) => formatCents(orderValueCents(o)) }),
+    sortable: true, accessor: orderValueCents, formatter: (o) => formatCents(orderValueCents(o)) }),
   column({ id: 'exit_factory', label: 'Exit factory', source: 'items.exit_factory_date', type: 'date', width: 130,
-    sortable: true, nullRenderer: `${DASH} TBD`, accessor: exitFactory,
-    formatter: (o) => formatDay(exitFactory(o), `${DASH} TBD`) }),
+    sortable: true, nullRenderer: 'null', accessor: exitFactory,
+    formatter: (o) => formatDay(exitFactory(o), 'null') }),
   column({ id: 'age', label: 'Age', source: 'parsed_at', type: 'age', width: 90, sortable: true,
     // Negated time: ascending then means youngest first without depending on "now".
     accessor: (o) => { const t = parsedAt(o); return t == null ? null : -t },
@@ -177,17 +177,9 @@ export const ORDER_COLUMNS: Column[] = [
     accessor: () => null, formatter: () => '', nullRenderer: '' }),
 ]
 
-export const DEFAULT_VISIBLE: ColumnId[] = ORDER_COLUMNS.filter((c) => c.defaultVisible).map((c) => c.id)
-
 // ---- sort and export ----
 
 export interface Sort { id: ColumnId; dir: 'asc' | 'desc' }
-
-export function nextSort(current: Sort | null, column: Column): Sort | null {
-  const first = column.firstDirection ?? 'asc'
-  if (current?.id !== column.id) return { id: column.id, dir: first }
-  return current.dir === first ? { id: column.id, dir: first === 'asc' ? 'desc' : 'asc' } : null
-}
 
 export function sortOrders(orders: Order[], sort: Sort | null): Order[] {
   const column = ORDER_COLUMNS.find((c) => c.id === sort?.id && c.sortable)

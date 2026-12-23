@@ -1,21 +1,7 @@
 import { useEffect, useState } from 'react'
 import { fetchOrderDocs, toPurchaseOrder } from '../api/openOrders.js'
-import OrdersTable from '../orders/OrdersTable.tsx'
-import { DEFAULT_VISIBLE, ORDER_COLUMNS } from '../orders/orderColumns.ts'
+import OrderCards from '../orders/OrderCards.tsx'
 import { loadRecords, stageOf } from '../validation.js'
-
-// shortcut: "per user" means per browser until the app has logins.
-const COLUMNS_KEY = 'poq-open-orders-columns'
-
-function loadVisible() {
-  try {
-    const saved = JSON.parse(localStorage.getItem(COLUMNS_KEY))
-    const known = ORDER_COLUMNS.filter((c) => saved?.includes(c.id)).map((c) => c.id)
-    return known.length ? known : DEFAULT_VISIBLE
-  } catch {
-    return DEFAULT_VISIBLE
-  }
-}
 
 function loadSort() {
   const params = new URLSearchParams(window.location.search)
@@ -27,7 +13,6 @@ export default function OpenOrders() {
   const [rows, setRows] = useState(null)
   const [error, setError] = useState(null)
   const [sort, setSort] = useState(loadSort)
-  const [visible, setVisible] = useState(loadVisible)
   const [now, setNow] = useState(Date.now)
 
   useEffect(() => {
@@ -60,11 +45,6 @@ export default function OpenOrders() {
     setSort(next)
   }
 
-  function changeVisible(next) {
-    localStorage.setItem(COLUMNS_KEY, JSON.stringify(next))
-    setVisible(next)
-  }
-
   const openTicket = decodeURIComponent(window.location.hash.split('/')[1] ?? '')
 
   return (
@@ -73,8 +53,7 @@ export default function OpenOrders() {
       {error && <p role="alert">Could not load orders: {error}</p>}
       {!error && !rows && <p role="status">Loading orders…</p>}
       {rows && (
-        <OrdersTable rows={rows} sort={sort} visible={visible} now={now} openTicket={openTicket}
-          onSortChange={changeSort} onVisibleChange={changeVisible} />
+        <OrderCards rows={rows} sort={sort} now={now} openTicket={openTicket} onSortChange={changeSort} />
       )}
     </>
   )

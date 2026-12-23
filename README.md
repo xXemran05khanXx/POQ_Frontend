@@ -39,7 +39,7 @@ vite.config.js  dev server and API forwarding
 src/
   api/          backend calls and data mapping
   components/   Nav, OrderCard, OrderList, FixForm
-  orders/       Open Orders table (TypeScript)
+  orders/       Open Orders cards (TypeScript)
   pages/        one component per sidebar link
   styles/       CSS
   routes.js     page list (add new pages here)
@@ -57,7 +57,7 @@ Mapping from API fields to the screen is in `src/api/openOrders.js`.
 
 ## Status
 
-- **Open Orders:** table with one row per order that expands to its line items. Type, status, date and text filters, sorting (kept in the URL), a column chooser (remembered per browser) and CSV export. Row actions other than Open are disabled until the backend supports them.
+- **Open Orders:** one card per order, with a details popup: order details and line items on one tab, the source email and downloadable attachments on another. Type, date and text filters, sorting (kept in the URL) and CSV export.
 - **Validate:** board with Price Validation, Due Date Validation and Flagged columns. Orders with missing or inconsistent data are flagged automatically. Resolving a flag saves the correction with `PATCH /api/v1/open-orders/{id}`.
 - **Track Orders:** orders that passed both checks. They no longer appear under Open Orders.
 - **Approvals are stored in the browser** (`localStorage`), not the database, because orders have no status field yet. Other users and browsers do not see them.

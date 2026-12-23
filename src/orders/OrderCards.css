@@ -1,0 +1,490 @@
+.orders {
+  padding: 0 1.5rem 2rem;
+  text-align: left;
+  font-size: 0.875rem;
+  color: #111827;
+}
+
+.orders button,
+.orders input,
+.orders select {
+  font: inherit;
+  color: inherit;
+}
+
+.orders button {
+  cursor: pointer;
+}
+
+.orders button:disabled {
+  cursor: default;
+  opacity: 0.4;
+}
+
+.tabs {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.tabs button {
+  padding: 0.5rem 0.9rem;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: none;
+}
+
+.tabs button[aria-pressed="true"] {
+  border-bottom-color: #ea580c;
+  color: #ea580c;
+  font-weight: 600;
+}
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+
+.spacer {
+  flex: 1;
+}
+
+.toolbar input,
+.toolbar select,
+.toolbar > button {
+  height: 2.25rem;
+  box-sizing: border-box;
+  padding: 0 0.75rem;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  background: #fff;
+}
+
+.orders .order-grid {
+  max-width: none;
+  margin: 0;
+  padding: 0;
+}
+
+.badge {
+  padding: 0.15rem 0.55rem;
+  border-radius: 999px;
+  background: #f3f4f6;
+  font-size: 0.75rem;
+  color: #374151;
+}
+
+.badge-mto {
+  background: #ffedd5;
+  color: #9a3412;
+}
+
+.age-amber {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.age-red {
+  background: #fee2e2;
+  color: #b91c1c;
+}
+
+.order-detail {
+  overflow-x: auto;
+  font-size: 0.8rem;
+}
+
+.order-detail table {
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  border-collapse: collapse;
+  white-space: nowrap;
+}
+
+.order-detail th,
+.order-detail td {
+  padding: 0.25rem 0.75rem;
+  border-bottom: 1px solid #f0f1f3;
+}
+
+.order-detail th {
+  background: #f4f4f0;
+  font-size: 0.7rem;
+  color: #6b7280;
+  text-align: left;
+}
+
+.order-detail th.num {
+  text-align: right;
+}
+
+
+/* Page look: warm background, borderless white controls, table in a padded white card. */
+body:has(.orders-title) {
+  background: #efefe9;
+}
+
+.orders-title {
+  margin: 0 0 1rem;
+  padding: 0 1.5rem;
+  text-align: left;
+  font-size: 1.6rem;
+  color: #111827;
+}
+
+.orders .tabs {
+  gap: 0.25rem;
+  border-bottom-color: #dcdcd4;
+  color: #6b7280;
+}
+
+.orders .tabs button {
+  color: inherit;
+}
+
+.orders .tabs button[aria-pressed="true"] {
+  color: #ea580c;
+}
+
+.orders .toolbar input,
+.orders .toolbar select,
+.orders .toolbar > button {
+  border-color: transparent;
+  box-shadow: 0 1px 2px rgba(17, 24, 39, 0.06);
+}
+
+
+.orders .order-dialog {
+  width: min(72rem, 95vw);
+}
+
+.order-dialog .order-detail table {
+  width: 100%;
+}
+
+.order-dialog .order-detail td:first-child {
+  white-space: normal;
+}
+
+/* ---- card ---- */
+
+.orders .order-card {
+  --accent: #4f46e5;
+  --soft: #eef2ff;
+  --ink: #3730a3;
+  gap: 0.75rem;
+  padding: 0.9rem;
+  background: var(--soft);
+  border: 1px solid rgba(17, 24, 39, 0.06);
+  border-radius: 18px;
+  box-shadow: 0 1px 2px rgba(17, 24, 39, 0.05), 0 8px 24px -12px rgba(17, 24, 39, 0.18);
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+
+.orders .order-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 2px 4px rgba(17, 24, 39, 0.06), 0 16px 32px -14px rgba(17, 24, 39, 0.28);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .orders .order-card {
+    transition: none;
+  }
+}
+
+.orders .order-card-mts {
+  --accent: #d97706;
+  --soft: #fff7ed;
+  --ink: #92400e;
+}
+
+.glyph {
+  width: 1rem;
+  height: 1rem;
+  flex-shrink: 0;
+}
+
+.card-head {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+}
+
+.avatar {
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: #fff;
+  color: var(--accent);
+}
+
+.avatar .glyph {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+.card-title {
+  flex: 1;
+  min-width: 0;
+}
+
+.card-title h2 {
+  margin: 0;
+  font-size: 1rem;
+}
+
+.card-line {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  margin: 0.1rem 0 0;
+  font-size: 0.78rem;
+  color: #6b7280;
+}
+
+.card-head .order-type {
+  align-self: flex-start;
+  background: #fff;
+  color: var(--ink);
+  box-shadow: 0 1px 3px rgba(17, 24, 39, 0.1);
+}
+
+.card-warning {
+  margin: 0;
+  padding: 0.35rem 0.6rem;
+  border-radius: 8px;
+  background: #fef3c7;
+  font-size: 0.8rem;
+  color: #92400e;
+}
+
+.card-value {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 0.5rem;
+}
+
+.card-value div > span {
+  display: block;
+  font-size: 0.68rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #6b7280;
+}
+
+.card-value div {
+  text-align: right;
+}
+
+.card-value strong {
+  font-size: 1.15rem;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+  color: #111827;
+}
+
+.card-value .badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  margin-bottom: 0.3rem;
+}
+
+/* Three columns: icon, then small label above the value. Exit factory gets room for a date. */
+.card-stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1.6fr;
+  margin: 0;
+  padding: 0.55rem 0;
+  border-radius: 12px;
+  background: #fff;
+}
+
+.card-stats div {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-content: center;
+  column-gap: 0.45rem;
+  padding: 0 0.65rem;
+}
+
+.card-stats div + div {
+  border-left: 1px solid #e5e7eb;
+}
+
+/* "contents" lets the icon sit in its own column beside both the label and the value. */
+.card-stats dt {
+  display: contents;
+  font-size: 0.7rem;
+  color: #6b7280;
+}
+
+.card-stats dt .glyph {
+  grid-column: 1;
+  grid-row: 1 / 3;
+  align-self: center;
+  width: 1.25rem;
+  height: 1.25rem;
+  color: var(--accent);
+}
+
+.card-stats dt span,
+.card-stats dd {
+  grid-column: 2;
+  white-space: nowrap;
+}
+
+.card-stats dd {
+  margin: 0;
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+
+.card-stats dd.is-null {
+  color: #ef4444;
+}
+
+.card-foot {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: auto;
+}
+
+.card-ticket {
+  font-family: ui-monospace, Consolas, monospace;
+  font-size: 0.72rem;
+  color: #6b7280;
+}
+
+.orders .card-action {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin-left: auto;
+  padding: 0.4rem 0.9rem;
+  border: 0;
+  border-radius: 999px;
+  background: #111827;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #fff;
+}
+
+.orders .card-action:hover {
+  background: var(--ink);
+}
+
+/* ---- dialog tabs ---- */
+
+.order-dialog h3 {
+  margin: 1rem 0 0.5rem;
+  font-size: 0.9rem;
+}
+
+.facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(15rem, 100%), 1fr));
+  gap: 0.75rem;
+  margin: 0;
+}
+
+.facts dt {
+  font-size: 0.72rem;
+  color: #6b7280;
+}
+
+.facts dd {
+  margin: 0.1rem 0 0;
+  overflow-wrap: anywhere;
+}
+
+.mail-body {
+  max-height: 22rem;
+  overflow: auto;
+  margin-top: 0.75rem;
+  padding: 1rem 1.25rem;
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+
+/* pre-line keeps the sender's line breaks inside a paragraph. */
+.mail-body p,
+.mail-body li {
+  white-space: pre-line;
+}
+
+.mail-body p {
+  margin: 0 0 0.75rem;
+}
+
+.mail-body ul {
+  margin: 0 0 0.75rem;
+  padding-left: 1.25rem;
+}
+
+.mail-body a {
+  color: #1d4ed8;
+}
+
+.mail-header {
+  margin: 0 0 1rem;
+  padding: 0.6rem 0.75rem;
+  border-left: 3px solid #c7d2fe;
+  border-radius: 6px;
+  background: #f7f7f8;
+  font-size: 0.8rem;
+}
+
+.mail-header div {
+  display: grid;
+  grid-template-columns: 4rem 1fr;
+  gap: 0.5rem;
+}
+
+.mail-header dt {
+  color: #6b7280;
+}
+
+.mail-header dd {
+  margin: 0;
+}
+
+.files {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.files li {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  overflow-wrap: anywhere;
+}
+
+.files small {
+  margin-left: auto;
+  white-space: nowrap;
+  color: #6b7280;
+}
+
+.card-value .age-neutral {
+  background: #dbeafe;
+  color: #1d4ed8;
+}
